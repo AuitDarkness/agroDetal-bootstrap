@@ -11,36 +11,10 @@
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
 </head>
 <body>
+
+    <?php include "includes/header.php"   ?>
     <!-- Навигация -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <span>АгроДеталь</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Главная</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">О компании</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="services.html">Услуги</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="portfolio.html">Портфолио</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contacts.html">Контакты</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+
 
     <!-- Хедер -->
     <header class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/img/hero-bg.jpg') no-repeat center center; background-size: cover;">
@@ -50,8 +24,8 @@
                     <h1 class="display-4 text-white fw-bold mb-4">Качественные запчасти для сельхозтехники</h1>
                     <p class="lead text-white mb-4">Мы производим надежные детали для тракторов, комбайнов и другой сельскохозяйственной техники с гарантией качества и быстрой доставкой по всей России.</p>
                     <div class="d-flex flex-column flex-md-row gap-3">
-                        <a href="services.html" class="btn btn-warning btn-lg px-4">Наши услуги</a>
-                        <a href="contacts.html" class="btn btn-outline-light btn-lg px-4">Связаться с нами</a>
+                        <a href="services.php" class="btn btn-warning btn-lg px-4">Наши услуги</a>
+                        <a href="contacts.php" class="btn btn-outline-light btn-lg px-4">Связаться с нами</a>
                     </div>
                 </div>
             </div>
@@ -127,7 +101,7 @@
                         <div class="card-body p-4">
                             <h4 class="card-title">Запчасти для тракторов</h4>
                             <p class="card-text">Двигатели, коробки передач, ходовая часть, гидравлика для тракторов МТЗ, John Deere, Case и других марок.</p>
-                            <a href="services.html#tractor" class="btn btn-outline-success">Подробнее</a>
+                            <a href="services.php#tractor" class="btn btn-outline-success">Подробнее</a>
                         </div>
                     </div>
                 </div>
@@ -137,7 +111,7 @@
                         <div class="card-body p-4">
                             <h4 class="card-title">Запчасти для комбайнов</h4>
                             <p class="card-text">Режущие аппараты, молотилки, элеваторы, соломотрясы для комбайнов Дон, Акрос, Вектор, Lexion и других.</p>
-                            <a href="services.html#combine" class="btn btn-outline-success">Подробнее</a>
+                            <a href="services.php#combine" class="btn btn-outline-success">Подробнее</a>
                         </div>
                     </div>
                 </div>
@@ -147,7 +121,7 @@
                         <div class="card-body p-4">
                             <h4 class="card-title">Для навесного оборудования</h4>
                             <p class="card-text">Запчасти для плугов, сеялок, культиваторов, борон, опрыскивателей и другого навесного оборудования.</p>
-                            <a href="services.html#attachments" class="btn btn-outline-success">Подробнее</a>
+                            <a href="services.php#attachments" class="btn btn-outline-success">Подробнее</a>
                         </div>
                     </div>
                 </div>
@@ -155,63 +129,9 @@
         </div>
     </section>
 
-    <!-- Футер -->
-    <footer class="bg-dark text-white py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="fw-bold mb-3">АгроДеталь</h5>
-                    <p>Производитель качественных запчастей для сельскохозяйственной техники. Гарантия, надежность, быстрая доставка.</p>
-                    <div class="d-flex mt-4">
-                        <a href="#" class="text-white me-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16">
-                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="text-white me-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
-                                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
-                                <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z"/>
-                                <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="fw-bold mb-3">Навигация</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Главная</a></li>
-                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">О компании</a></li>
-                        <li class="mb-2"><a href="services.html" class="text-white text-decoration-none">Услуги</a></li>
-                        <li class="mb-2"><a href="portfolio.html" class="text-white text-decoration-none">Портфолио</a></li>
-                        <li class="mb-2"><a href="contacts.html" class="text-white text-decoration-none">Контакты</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5 class="fw-bold mb-3">Контакты</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">г. Ростов-на-Дону, ул. Сельскохозяйственная, 15</li>
-                        <li class="mb-2">Пн-Пт: 9:00-18:00</li>
-                        <li class="mb-2">+7 (863) 123-45-67</li>
-                        <li class="mb-2">info@agrodetal.ru</li>
-                    </ul>
-                </div>
-            </div>
-            <hr class="mt-4 mb-4">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-0">&copy; 2023 АгроДеталь. Все права защищены.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <p class="mb-0">Разработано с использованием Bootstrap 5</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <?php include "includes/footer.php"   ?>
+
+    
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
