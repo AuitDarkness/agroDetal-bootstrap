@@ -1,3 +1,29 @@
+<?php
+require_once 'vendors/config.php';
+
+$errors = [];
+$success = false;
+
+// Получаем категории для выпадающего списка
+$categories = getPartCategories($pdo);
+
+// Обработка формы
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_submit'])) {
+    
+    // Валидация данных
+    $errors = validateOrderData($_POST);
+    
+    // Если ошибок нет, сохраняем в БД
+    if (empty($errors)) {
+        if (createOrder($pdo, $_POST)) {
+            $success = true;
+            $_POST = []; // Очищаем POST данные
+        } else {
+            $errors[] = 'Ошибка при сохранении заказа';
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,8 +37,7 @@
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
 </head>
 <body>
-    <?php include "includes/header.php"   ?>
-
+    <?php include "includes/header.php"; ?>
 
     <!-- Заголовок страницы -->
     <header class="page-header py-5" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/img/about-bg.jpg'); margin-top: 76px;">
@@ -29,6 +54,35 @@
     <!-- Контакты -->
     <section class="py-5">
         <div class="container">
+            <!-- Сообщение об успешном заказе -->
+            <?php if ($success): ?>
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="alert alert-success alert-dismissible fade show text-center" role="alert">
+                        <h4 class="alert-heading">Спасибо за заказ!</h4>
+                        <p class="mb-0">Ваш заказ успешно оформлен. Наш менеджер свяжется с вами в ближайшее время.</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <!-- Вывод ошибок -->
+            <?php if (!empty($errors)): ?>
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="alert alert-danger">
+                        <h5 class="alert-heading">Ошибка!</h5>
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= htmlspecialchars($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+
             <div class="row mb-5">
                 <div class="col text-center">
                     <h2 class="fw-bold text-success">Наши контакты</h2>
@@ -90,29 +144,75 @@
                 <div class="col-lg-6">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-4">
-                            <h3 class="fw-bold mb-4">Форма обратной связи</h3>
-                            <form id="contactForm">
+                            <h3 class="fw-bold mb-4">Заказ запчастей</h3>
+                            <form method="POST" action="">
+                                <!-- 1) Выпадающий список с видами запчастей -->
                                 <div class="mb-3">
-                                    <label for="name" class="form-label">Ваше имя</label>
-                                    <input type="text" class="form-control" id="name" required>
+                                    <label for="part_type" class="form-label fw-bold">Вид запчасти <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="part_type" name="part_type" required>
+                                        <option value="">-- Выберите вид запчасти --</option>
+                                        <?php foreach ($categories as $category): ?>
+                                            <optgroup label="<?= htmlspecialchars($category['name']) ?>">
+                                                <?php
+                                                $parts = getPartTypesByCategory($pdo, $category['id']);
+                                                foreach ($parts as $part):
+                                                ?>
+                                                    <option value="<?= htmlspecialchars($part['name']) ?>" 
+                                                        <?= (isset($_POST['part_type']) && $_POST['part_type'] == $part['name']) ? 'selected' : '' ?>>
+                                                        <?= htmlspecialchars($part['name']) ?>
+                                                    </option>
+                                                <?php endforeach; ?>
+                                            </optgroup>
+                                        <?php endforeach; ?>
+                                    </select>
                                 </div>
+                                
+                                <!-- 2) Предполагаемая техника -->
                                 <div class="mb-3">
-                                    <label for="phone" class="form-label">Телефон</label>
-                                    <input type="tel" class="form-control" id="phone" required>
+                                    <label for="equipment" class="form-label fw-bold">Предполагаемая техника <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="equipment" name="equipment" 
+                                           placeholder="Например: МТЗ 82, John Deere 7830, Дон 1500"
+                                           value="<?= htmlspecialchars($_POST['equipment'] ?? '') ?>" required>
                                 </div>
+                                
+                                <!-- 3) Количество -->
                                 <div class="mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email" required>
+                                    <label for="quantity" class="form-label fw-bold">Количество <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="quantity" name="quantity" 
+                                           min="1" value="<?= htmlspecialchars($_POST['quantity'] ?? '1') ?>" required>
                                 </div>
+                                
+                                <!-- 4) ФИО Заказчика -->
                                 <div class="mb-3">
-                                    <label for="message" class="form-label">Сообщение</label>
-                                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                                    <label for="customer_name" class="form-label fw-bold">ФИО Заказчика <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="customer_name" name="customer_name" 
+                                           placeholder="Иванов Иван Иванович"
+                                           value="<?= htmlspecialchars($_POST['customer_name'] ?? '') ?>" required>
                                 </div>
+                                
+                                <!-- 5) Адрес работ -->
+                                <div class="mb-3">
+                                    <label for="work_address" class="form-label fw-bold">Адрес работ <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="work_address" name="work_address" 
+                                              rows="3" placeholder="Краснодарский край, г. Краснодар, ул. Сельхозтехники, д. 1" required><?= htmlspecialchars($_POST['work_address'] ?? '') ?></textarea>
+                                </div>
+                                
+                                <!-- 6) Телефон заказчика -->
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label fw-bold">Телефон <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" 
+                                           placeholder="+7 (XXX) XXX-XX-XX"
+                                           value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required>
+                                </div>
+                                
+                                <!-- Согласие на обработку данных -->
                                 <div class="mb-3 form-check">
                                     <input type="checkbox" class="form-check-input" id="agree" required>
                                     <label class="form-check-label" for="agree">Я согласен на обработку персональных данных</label>
                                 </div>
-                                <button type="submit" class="btn btn-success btn-lg">Отправить сообщение</button>
+                                
+                                <input type="hidden" name="order_submit" value="1">
+                                <button type="submit" class="btn btn-success btn-lg">Отправить заказ</button>
                             </form>
                         </div>
                     </div>
@@ -145,16 +245,44 @@
         </div>
     </section>
 
-    <?php include "includes/footer.php"   ?>
-
+    <?php include "includes/footer.php"; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
     <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
-            this.reset();
+        // Валидация формы перед отправкой
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const agree = document.getElementById('agree');
+            if (!agree.checked) {
+                e.preventDefault();
+                alert('Необходимо согласиться на обработку персональных данных');
+            }
+        });
+        
+        // Маска для телефона
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.startsWith('7')) {
+                    value = value.substring(1);
+                }
+                if (value.length > 0) {
+                    let result = '+7';
+                    if (value.length > 0) {
+                        result += ' (' + value.substring(0, 3);
+                    }
+                    if (value.length >= 4) {
+                        result += ') ' + value.substring(3, 6);
+                    }
+                    if (value.length >= 7) {
+                        result += '-' + value.substring(6, 8);
+                    }
+                    if (value.length >= 9) {
+                        result += '-' + value.substring(8, 10);
+                    }
+                    e.target.value = result;
+                }
+            }
         });
     </script>
 </body>
